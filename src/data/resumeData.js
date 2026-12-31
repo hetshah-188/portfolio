@@ -12,7 +12,7 @@ export const personalInfo = {
   location: "Ahmedabad, India",
   github: "https://github.com/hetshah-188",
   linkedin: "https://www.linkedin.com/in/hetshah188",
-  bio: "👋 Hey, I'm Het — a Cloud-focused full-stack developer with hands-on experience across AWS, GCP, and Azure, and three end-to-end MERN/Node.js applications.\n\nAWS Certified Cloud Practitioner with practical experience in EC2/IAM/S3, Google Cloud Arcade badges, and a 15-day Azure Cloud Internship at CloudThat Technologies.\n\nCurrently seeking a Cloud / Full-Stack Engineering internship or entry-level role. Let's talk.",
+  bio: "I’m Het, a computer engineering student at Gujarat Technological University. I built Life4U to track blood supplies across five hospitals and blood banks, and FarmAssist to help farmers identify plant diseases.\n\nI’m an AWS Certified Cloud Practitioner. I’ve built a multi-tier AWS network with Terraform, completed three Google Cloud labs and worked with Azure resources during my internship at CloudThat.\n\nI’m looking for an internship or entry-level role in cloud or full-stack engineering.",
 };
 
 export const education = [
@@ -53,6 +53,27 @@ export const experience = [
 ];
 
 export const projects = [
+  {
+    id: 3,
+    title: "AWS Infrastructure",
+    subtitle: "Automation with Terraform & GitHub Actions",
+    description: "I used Terraform to build a three-tier AWS network. An HTTPS load balancer routes traffic to an auto-scaling group of EC2 instances, while the MySQL database stays private.",
+    longDesc: "I separated public, application and database resources into subnets and used security groups to control traffic between tiers. GitHub Actions checks the Terraform configuration on every change.",
+    stack: ["Terraform", "AWS", "GitHub Actions", "Nginx"],
+    features: [
+      "VPC with a NAT gateway and separate subnets for each tier",
+      "HTTPS Application Load Balancer and EC2 Auto Scaling",
+      "Private, encrypted Amazon RDS for MySQL",
+      "Database credentials stored in AWS Secrets Manager",
+      "Automated terraform fmt and validate checks",
+    ],
+    period: "October 2026",
+    color: "#D97706",
+    gradient: "from-amber-500/20 to-orange-600/10",
+    icon: "☁️",
+    github: "https://github.com/hetshah-188/aws-terraform-devops-assessment",
+    status: "Completed",
+  },
   {
     id: 1,
     title: "Life4U",
@@ -100,57 +121,25 @@ export const projects = [
     github: "https://github.com/hetshah-188",
     status: "Completed",
   },
-  {
-    id: 3,
-    title: "Justice Lawyer",
-    subtitle: "Legal Services Platform",
-    description:
-      "Developed a full-stack legal services platform connecting users with 8+ lawyers via an intelligent matching algorithm, cutting manual search time by an estimated 70%.",
-    longDesc:
-      "Added secure communication, appointment scheduling, and payment integration, plus a responsive admin dashboard surfacing 6 key analytics metrics.",
-    stack: ["JavaScript", "CSS", "Node.js", "MongoDB", "REST API"],
-    features: [
-      "Connects users with 8+ lawyers",
-      "Intelligent matching algorithm cutting search time by 70%",
-      "Secure communication & appointment scheduling",
-      "Payment integration",
-      "Responsive admin dashboard with 6 key analytics metrics",
-    ],
-    period: "November 2023 – January 2024",
-    color: "#5856D6",
-    gradient: "from-violet-500/20 to-purple-600/10",
-    icon: "⚖️",
-    github: "https://github.com/hetshah-188",
-    status: "Completed",
-  },
 ];
 
 export const skills = {
-  Frontend: [
-    { name: "React.js", icon: "devicon-react-original colored", level: 60 },
-    { name: "JavaScript", icon: "devicon-javascript-plain colored", level: 55 },
-    { name: "HTML5", icon: "devicon-html5-plain colored", level: 95 },
-    { name: "CSS3", icon: "devicon-css3-plain colored", level: 80 },
-    { name: "Tailwind CSS", icon: "devicon-tailwindcss-plain colored", level: 75 },
+  "Cloud Platforms": [
+    "AWS (EC2, IAM, S3, VPC, ALB, RDS)",
+    "Google Cloud (App Engine, Monitoring)",
+    "Microsoft Azure",
+    "Cloud Security",
   ],
-  Backend: [
-    { name: "Node.js", icon: "devicon-nodejs-plain colored", level: 50 },
-    { name: "Express.js", icon: "devicon-express-original", level: 48 },
-    { name: "FastAPI", icon: "devicon-fastapi-plain colored", level: 55 },
-    { name: "Python", icon: "devicon-python-plain colored", level: 75 },
-    { name: "REST API Design", icon: "devicon-fastapi-plain colored", level: 80 },
-  ],
-  Databases: [
-    { name: "MongoDB", icon: "devicon-mongodb-plain colored", level: 82 },
-    { name: "MySQL", icon: "devicon-mysql-plain colored", level: 75 },
-    { name: "PostgreSQL", icon: "devicon-postgresql-plain colored", level: 75 },
-  ],
-  "Cloud & DevOps": [
-    { name: "AWS (EC2, IAM, S3)", icon: "devicon-amazonwebservices-original colored", level: 88 },
-    { name: "GCP (App Engine, Monitoring)", icon: "devicon-googlecloud-plain colored", level: 75 },
-    { name: "Microsoft Azure", icon: "devicon-azure-plain colored", level: 75 },
-    { name: "Git & GitHub", icon: "devicon-git-plain colored", level: 88 },
-    { name: "CI/CD Pipelines", icon: "devicon-github-original", level: 75 },
+  DevOps: ["Terraform", "GitHub Actions", "Git & GitHub", "CI/CD Pipelines", "Nginx"],
+  Backend: ["Python", "Node.js", "REST API Design", "Express.js", "FastAPI"],
+  Frontend: ["React.js", "JavaScript", "HTML5", "CSS3", "Tailwind CSS"],
+  "Databases & Analytics": ["MongoDB", "PostgreSQL", "MySQL", "Microsoft Power BI"],
+  "CS Fundamentals": [
+    "Data Structures & Algorithms",
+    "Object-Oriented Programming",
+    "System Design",
+    "Computer Networks",
+    "Operating Systems",
   ],
 };
 
@@ -171,7 +160,7 @@ export const certifications = [
     issuer: "Google Cloud",
     year: "2024",
     achievements: [
-      "Completed Monitoring in Google Cloud, App Engine: 3 Ways, Build a Website on Google Cloud, and Google Cloud Arcade badges."
+      "Completed Monitoring in Google Cloud, App Engine: 3 Ways, and Build a Website on Google Cloud."
     ],
     icon: "☁️",
     color: "#4285F4",

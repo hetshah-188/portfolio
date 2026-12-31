@@ -174,8 +174,8 @@ export default function About() {
                                 border-neutral/10 dark:border-white/10">
                   {[
                     { label: "Projects", value: "3+" },
-                    { label: "Cloud Certs", value: "3+" },
-                    { label: "Years Exp", value: "1+" },
+                    { label: "Azure labs", value: "15" },
+                    { label: "GCP labs", value: "3" },
                   ].map((s) => (
                     <div key={s.label} className="text-center">
                       <div className="text-2xl font-black text-primary">{s.value}</div>

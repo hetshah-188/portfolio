@@ -95,7 +95,7 @@ export default function Hero() {
         <motion.div variants={fadeUp} className="mb-6">
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 dark:bg-primary/20 text-primary text-sm font-semibold border border-primary/20">
             <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse-slow" />
-            Available for Cloud/DevOps internships
+            Open to internships and entry-level roles
           </span>
         </motion.div>
 
@@ -114,7 +114,7 @@ export default function Hero() {
           variants={fadeUp}
           className="text-2xl md:text-3xl text-zinc-600 dark:text-zinc-300 font-light mb-2"
         >
-          I build things for the web — and figure out how to run them in the cloud
+          I build web apps and automate cloud infrastructure.
         </motion.p>
         <motion.div variants={fadeUp} className="text-2xl md:text-3xl mb-8 h-10">
           <TypingText />
@@ -125,7 +125,7 @@ export default function Hero() {
           variants={fadeUp}
           className="max-w-2xl mx-auto text-base md:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed mb-10"
         >
-          CE student at GTU crafting scalable web experiences and exploring cloud infrastructure — from RESTful APIs to AWS-deployed, AI-powered apps. Based in Ahmedabad, India 📍
+          I’m an AWS Certified Cloud Practitioner and computer engineering student in Ahmedabad. I work with Node.js, Terraform and GitHub Actions.
         </motion.p>
 
         {/* CTA buttons */}

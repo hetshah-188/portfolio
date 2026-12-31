@@ -1,118 +1,19 @@
 // =============================================
-// Skills Section — Grid with progress bars
+// Skills Section — Filterable grid
 // =============================================
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { skills } from "../data/resumeData";
-import { 
-  FaReact, 
-  FaNodeJs, 
-  FaPython, 
-  FaJava, 
-  FaHtml5, 
-  FaCss3Alt, 
-  FaGitAlt, 
-  FaGithub, 
-  FaAws 
-} from "react-icons/fa";
-import { 
-  SiJavascript, 
-  SiTailwindcss, 
-  SiExpress, 
-  SiFastapi, 
-  SiMongodb, 
-  SiPostgresql, 
-  SiGooglecloud 
-} from "react-icons/si";
-import { VscVscode } from "react-icons/vsc";
-
-const ICON_MAP = {
-  "React.js": <FaReact className="text-sky-400 group-hover:rotate-180 transition-transform duration-1000" />,
-  "JavaScript": <SiJavascript className="text-yellow-400" />,
-  "HTML5": <FaHtml5 className="text-orange-500" />,
-  "CSS3": <FaCss3Alt className="text-blue-500" />,
-  "Tailwind CSS": <SiTailwindcss className="text-sky-400" />,
-  "Node.js": <FaNodeJs className="text-green-500" />,
-  "Express.js": <SiExpress className="text-neutral-400 dark:text-neutral-200" />,
-  "FastAPI": <SiFastapi className="text-emerald-500" />,
-  "Python": <FaPython className="text-blue-400" />,
-  "Java": <FaJava className="text-red-500" />,
-  "MongoDB": <SiMongodb className="text-emerald-600" />,
-  "PostgreSQL": <SiPostgresql className="text-sky-600" />,
-  "AWS (EC2, IAM, S3)": <FaAws className="text-amber-500" />,
-  "GCP": <SiGooglecloud className="text-blue-500" />,
-  "Git": <FaGitAlt className="text-orange-600" />,
-  "GitHub": <FaGithub className="text-neutral-800 dark:text-white" />,
-  "VS Code": <VscVscode className="text-sky-500" />,
-};
+import { CheckCircle2 } from "lucide-react";
 
 const CATEGORY_COLORS = {
-  "Frontend": "#00BCD4",
-  "Backend": "#4CAF50",
-  "Databases": "#FF9800",
-  "Cloud & DevOps": "#9C27B0",
+  "Cloud Platforms": "#9C27B0",
+  DevOps: "#0066CC",
+  Frontend: "#00BCD4",
+  Backend: "#4CAF50",
+  "Databases & Analytics": "#D97706",
+  "CS Fundamentals": "#5856D6",
 };
-
-function SkillBar({ name, level, color, idx }) {
-  const [hovered, setHovered] = useState(false);
-  
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 15 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: idx * 0.05, duration: 0.4 }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className="group cursor-default"
-    >
-      <div className="flex items-center justify-between mb-2">
-        <div className="flex items-center gap-2.5">
-          <span className="text-xl flex-shrink-0 transition-transform duration-300 group-hover:scale-120">
-            {ICON_MAP[name] || "💡"}
-          </span>
-          <span className="text-sm font-semibold text-zinc-700 dark:text-zinc-200 transition-colors group-hover:text-dark dark:group-hover:text-white">
-            {name}
-          </span>
-        </div>
-        <span 
-          className="text-xs font-bold transition-all duration-300" 
-          style={{ 
-            color: hovered ? color : '#71717a', 
-            textShadow: hovered ? `0 0 8px ${color}80` : 'none' 
-          }}
-        >
-          {level}%
-        </span>
-      </div>
-      
-      {/* Progress track */}
-      <div className="h-2 bg-zinc-100 dark:bg-zinc-800/80 rounded-full overflow-hidden border border-zinc-200/20 dark:border-zinc-700/20">
-        <motion.div
-          initial={{ width: 0 }}
-          whileInView={{ width: `${level}%` }}
-          viewport={{ once: true }}
-          transition={{ delay: idx * 0.05 + 0.2, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="h-full rounded-full relative"
-          style={{ 
-            background: `linear-gradient(90deg, ${color}cc, ${color})`,
-            boxShadow: hovered ? `0 0 8px ${color}` : 'none'
-          }}
-        >
-          {/* Shimmer effect on bar when hovered */}
-          {hovered && (
-            <motion.div 
-              className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
-              initial={{ x: '-100%' }}
-              animate={{ x: '100%' }}
-              transition={{ duration: 1.2, repeat: Infinity, ease: 'linear' }}
-            />
-          )}
-        </motion.div>
-      </div>
-    </motion.div>
-  );
-}
 
 function CategoryBlock({ category, skillList, isHovered, onHover, onLeave }) {
   const color = CATEGORY_COLORS[category] || "#0066CC";
@@ -139,8 +40,11 @@ function CategoryBlock({ category, skillList, isHovered, onHover, onLeave }) {
         <h3 className="font-bold text-dark dark:text-white text-sm uppercase tracking-wider">{category}</h3>
       </div>
       <div className="space-y-4">
-        {skillList.map((skill, i) => (
-          <SkillBar key={skill.name} name={skill.name} level={skill.level} color={color} idx={i} />
+        {skillList.map((skill) => (
+          <div key={skill} className="flex items-center gap-2 text-sm font-medium text-zinc-700 dark:text-zinc-200">
+            <CheckCircle2 size={16} color={color} className="shrink-0" />
+            {skill}
+          </div>
         ))}
       </div>
     </motion.div>
@@ -173,7 +77,7 @@ export default function Skills() {
             My Tech Stack
           </h2>
           <p className="text-zinc-600 dark:text-zinc-300 max-w-xl mx-auto">
-            Technologies and tools I work with daily to bring ideas to life.
+            Tools and concepts I’ve used in projects, cloud labs and coursework.
           </p>
         </motion.div>
 
@@ -233,27 +137,6 @@ export default function Skills() {
           </AnimatePresence>
         </motion.div>
 
-        {/* Floating tech tags */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4, duration: 0.6 }}
-          className="mt-12 flex flex-wrap justify-center gap-3"
-        >
-          {["REST API Design", "System Design", "OOP", "CI/CD", "Computer Networks", "Operating Systems", "Data Structures & Algorithms", "Agile"].map((tag, i) => (
-            <motion.span
-              key={tag}
-              initial={{ scale: 0.8, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05 }}
-              className="px-4 py-2 rounded-full bg-white dark:bg-white/5 border border-neutral/15 dark:border-white/10 text-xs font-semibold text-zinc-600 dark:text-zinc-300 hover:border-primary/40 hover:text-primary dark:hover:text-primary-light transition-all cursor-default"
-            >
-              {tag}
-            </motion.span>
-          ))}
-        </motion.div>
       </div>
     </section>
   );
