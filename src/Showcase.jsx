@@ -105,7 +105,7 @@ export function Toolkit() {
   );
 }
 
-export function Poster({ i }) {
+export function Poster({ id }) {
   return (
     <svg
       className="mascot"
@@ -124,7 +124,7 @@ export function Poster({ i }) {
         fill="none"
       />
       <g className="buddy">
-        {i === 0 ? (
+        {id === 3 ? (
           <>
             <rect
               x="111"
@@ -137,7 +137,7 @@ export function Poster({ i }) {
             <path d="M129 162h32M222 161h4" strokeWidth="7" />
             <path d="M118 145C61 140 72 68 124 76C139 9 231 12 235 78C291 71 294 144 244 145Z" />
           </>
-        ) : i === 1 ? (
+        ) : id === 1 ? (
           <>
             <path
               fill="#ff493c"
@@ -147,6 +147,28 @@ export function Poster({ i }) {
             <path
               fill="white"
               d="M260 28h18v17h17v18h-17v17h-18V63h-17V45h17Z"
+            />
+          </>
+        ) : id === 4 ? (
+          <>
+            <path d="M180 61V37" />
+            <circle cx="180" cy="30" r="10" fill="#ff692e" />
+            <rect
+              x="81"
+              y="89"
+              width="198"
+              height="43"
+              rx="13"
+              fill="#ffce54"
+            />
+            <path d="M130 56H230Q260 56 260 86V132Q260 160 230 160H163L131 180V160Q100 160 100 132V86Q100 56 130 56Z" />
+            <rect
+              x="116"
+              y="76"
+              width="128"
+              height="68"
+              rx="27"
+              fill="#9de9ff"
             />
           </>
         ) : (
@@ -160,12 +182,18 @@ export function Poster({ i }) {
             <rect x="99" y="89" width="162" height="27" rx="9" fill="#ffda65" />
           </>
         )}
-        <g transform={"translate(180 " + [100, 125, 141][i] + ") rotate(-6)"}>
+        <g
+          transform={
+            "translate(180 " +
+            { 1: 125, 2: 141, 3: 100, 4: 113 }[id] +
+            ") rotate(-6)"
+          }
+        >
           <path d="M-24 -10v10M24 -10v10" strokeWidth="11" />
           <path d="M-17 11Q0 32 17 11" fill="none" />
           <path
             d="M-42 6h8M34 6h8"
-            stroke={i === 0 ? "#ff8551" : "#fff0bb"}
+            stroke={id === 3 ? "#ff8551" : "#fff0bb"}
             strokeWidth="7"
           />
         </g>

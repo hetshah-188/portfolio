@@ -74,9 +74,10 @@ function Project({ item, i }) {
       >
         <span className="print">
           <em>
-            0{i + 1} / {["CLOUD", "HEALTH", "AGRI AI"][i]}
+            0{i + 1} /{" "}
+            {{ 1: "HEALTH", 2: "AGRI AI", 3: "CLOUD", 4: "NLP" }[item.id]}
           </em>
-          <Poster i={i} />
+          <Poster id={item.id} />
         </span>
         <span className="caption">
           <b>{item.title}</b>

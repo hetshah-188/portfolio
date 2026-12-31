@@ -850,16 +850,24 @@ figcaption span,
 }
 .works {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 26px;
 }
 .work {
-  --paint: #ffc64f;
-}
-.work:nth-child(2) {
   --paint: #ffa9bc;
 }
+.work:nth-child(2) {
+  --paint: #bca8fc;
+}
 .work:nth-child(3) {
+  --paint: #ffc64f;
+}
+@media (min-width: 761px) and (max-width: 1170px) {
+  .works {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.work:nth-child(4) {
   --paint: #b8e897;
 }
 .cover,
@@ -1175,4 +1183,6 @@ dialog .detail {
     font-size: 26px;
   }
 }
-.keys:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
+.keys:has(> :nth-child(4):last-child) {
+  grid-template-columns: repeat(2, 1fr);
+}
