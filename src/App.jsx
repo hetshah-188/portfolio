@@ -1,3 +1,4 @@
+import { Badge, Clock, Launch } from "./Studio";
 import { createElement } from "react";
 import { useState } from "react";
 import {
@@ -208,22 +209,7 @@ function App() {
                 </span>
               </div>
             </div>
-            <div
-              className="art"
-              onPointerMove={(e) => {
-                const r = e.currentTarget.getBoundingClientRect();
-                e.currentTarget.style.transform =
-                  "rotate(" +
-                  ((e.clientX - r.left) / r.width - 0.5) * 6 +
-                  "deg)";
-              }}
-              onPointerLeave={(e) => (e.currentTarget.style.transform = "")}
-            >
-              <img
-                src="/het.svg"
-                alt="Cartoon of Het coding in an orange hoodie and headphones"
-              />
-            </div>
+            <Launch />
           </section>
         </div>
         <div className="ticker" aria-hidden="true">
@@ -265,10 +251,10 @@ function App() {
         </section>
         <section className="wrap block" id="about">
           <h2>
-            About me<span>.</span>
+            Behind the code<span>.</span>
           </h2>
           <div className="bio">
-            <img src="/het-avatar.png" alt="Het Shah" loading="lazy" />
+            <Badge />
             <div>
               {me.bio.split("\n\n").map((t) => (
                 <p key={t}>{t}</p>
@@ -300,17 +286,37 @@ function App() {
       </main>
       <footer id="contact">
         <div className="wrap block">
-          <h2>
-            Let’s talk <ArrowUpRight />
-          </h2>
-          <div className="email">
-            <a href={"mailto:" + me.email}>{me.email}</a>
-            <button aria-label="Copy email" onClick={copy}>
-              {copied === "Copied!" ? <Check /> : <Copy />}
-            </button>
+          <div className="signal">
+            <span>
+              <i /> Open to work
+            </span>
+            <Clock />
           </div>
-          <div role="status">{copied}</div>
+          <div className="contactGrid">
+            <div>
+              <h2>
+                <a href={"mailto:" + me.email}>
+                  Let’s talk<span>.</span>
+                </a>
+              </h2>
+              <div className="email">
+                <a href={"mailto:" + me.email}>{me.email}</a>
+                <button aria-label="Copy email" onClick={copy}>
+                  {copied === "Copied!" ? <Check /> : <Copy />}
+                </button>
+              </div>
+              <div role="status">{copied}</div>
+            </div>
+            <a
+              className="planet"
+              href={"mailto:" + me.email}
+              aria-label="Email Het"
+            >
+              <img src="/orbit.svg" alt="" />
+            </a>
+          </div>
           <div className="bottom">
+            <b>© {new Date().getFullYear()} Het Shah</b>
             <Socials />
             <a href="#home">Back to top ↑</a>
           </div>

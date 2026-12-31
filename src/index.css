@@ -548,3 +548,303 @@ footer .social a:hover {
     transition: none !important;
   }
 }
+.scene {
+  position: relative;
+  isolation: isolate;
+}
+.launch {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 32px;
+  border: 2px solid;
+  box-shadow: 3px 3px #191815;
+  background: #ffcf55;
+  color: #191815;
+  transform: rotate(-6deg);
+  font-weight: 850;
+  font-size: 14px;
+}
+.launch svg {
+  width: 19px;
+}
+.launch:hover {
+  transform: rotate(4deg) scale(1.08);
+}
+.art {
+  animation: appear 0.65s ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 35px;
+  }
+}
+.flying:before {
+  z-index: -1;
+  content: "";
+  position: absolute;
+  inset: 2%;
+  background:
+    radial-gradient(#fff 1px, transparent 2px) 0 0/51px 67px,
+    radial-gradient(#ffdc68 2px, transparent 3px) 12px 24px/97px 127px,
+    #272342;
+  border-radius: 50%;
+  border: 3px solid #191815;
+  animation: sky 2s linear infinite;
+}
+@keyframes sky {
+  to {
+    background-position:
+      -51px 67px,
+      -85px 151px;
+  }
+}
+.ship {
+  display: block;
+  width: 104%;
+  margin-left: -2%;
+  animation:
+    takeoff 0.8s ease-out,
+    float 3s 0.8s infinite;
+}
+@keyframes takeoff {
+  from {
+    transform: translate(-24%, 25%) scale(0.25);
+    opacity: 0;
+  }
+  70% {
+    transform: translate(2%, -5%) scale(1.05);
+  }
+}
+.fire {
+  transform-origin: 280px 364px;
+  animation: burn 0.16s infinite alternate;
+}
+@keyframes burn {
+  to {
+    transform: scaleY(0.8);
+  }
+}
+#about {
+  overflow: clip;
+}
+.bio {
+  grid-template-columns: 35% 1fr;
+  margin-bottom: 65px;
+}
+.hanger {
+  position: relative;
+  padding: 35px 14px 45px;
+  background: radial-gradient(var(--dot) 2px, transparent 2px) 0 0/14px 14px;
+}
+.pass {
+  position: relative;
+  background: #fffaf1;
+  color: #191815;
+  border: 3px solid;
+  border-radius: 22px;
+  box-shadow: 7px 8px #191815;
+  margin: auto;
+  width: 85%;
+  max-width: 284px;
+  padding: 16px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.pass:active {
+  cursor: grabbing;
+}
+.slot {
+  margin: 0 auto 16px;
+  background: #191815;
+  width: 30%;
+  height: 10px;
+  border-radius: 10px;
+}
+.slot:before {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 44%;
+  width: 12%;
+  height: 58px;
+  top: -40px;
+  background: repeating-linear-gradient(45deg, #ff602b 0 7px, #191815 7px 12px);
+  border: 2px solid;
+  border-radius: 5px;
+}
+.portrait {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border: 2px solid;
+  border-radius: 12px;
+}
+.bio .portrait img {
+  width: 195%;
+  max-width: none;
+  position: absolute;
+  top: -24%;
+  left: -44%;
+  transform: none;
+  border: 0;
+  margin: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+figcaption,
+.signal,
+.signal span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+figcaption {
+  font: 700 25px "Space Grotesk Variable";
+  letter-spacing: -1px;
+  margin: 10px 0;
+}
+figcaption span,
+.pull,
+.signal {
+  font: bold 13px monospace;
+  letter-spacing: 0;
+}
+.barcode {
+  height: 27px;
+  background: repeating-linear-gradient(
+    90deg,
+    #191815 0 2px,
+    transparent 2px 4px,
+    #191815 4px 5px,
+    transparent 5px 7px,
+    #191815 7px 12px,
+    transparent 12px 16px,
+    #191815 16px 19px,
+    transparent 19px 20px
+  );
+}
+.pull {
+  position: absolute;
+  bottom: 8px;
+  right: 6%;
+  transform: rotate(6deg);
+  color: #191815;
+  background: #ffcf55;
+  border: 2px solid;
+  padding: 6px 12px;
+  border-radius: 16px;
+  pointer-events: none;
+}
+#contact {
+  background: #191815;
+  color: #fffaf1;
+  border-top: 8px solid #ff602b;
+}
+#contact .block {
+  padding: 40px 0;
+}
+.signal,
+.bottom {
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.signal span {
+  gap: 10px;
+}
+.signal i {
+  background: #4ce289;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+.contactGrid {
+  display: grid;
+  grid-template-columns: 65% 35%;
+  align-items: center;
+  padding: 42px 0;
+}
+#contact h2 {
+  font-size: min(12.7vw, 176px);
+  margin-bottom: 22px;
+  line-height: 1;
+}
+#contact h2 a:hover,
+.bottom a:hover,
+.email a:hover {
+  color: #ff602b;
+}
+.planet img {
+  display: block;
+  width: 100%;
+  animation: float 4s infinite;
+}
+.planet:hover {
+  transform: rotate(15deg);
+}
+.email {
+  font-size: clamp(17px, 2.3vw, 28px);
+}
+.email a {
+  text-underline-offset: 8px;
+  text-decoration-thickness: 1px;
+}
+.email button {
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #191815;
+}
+.email svg {
+  width: 20px;
+  height: 20px;
+}
+#contact [role="status"] {
+  position: absolute;
+  margin-top: 10px;
+}
+.bottom {
+  margin: 0;
+  padding-top: 26px;
+  border-top: 1px solid #ffffff55;
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .bio,
+  .contactGrid {
+    grid-template-columns: 1fr;
+  }
+  .launch {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  .hanger {
+    width: min(100%, 345px);
+    margin: auto;
+  }
+  #contact h2 {
+    font-size: 19vw;
+  }
+  .planet {
+    width: 67%;
+    margin: 34px auto 0;
+  }
+  .signal,
+  .bottom {
+    font-size: 11px;
+  }
+  .contactGrid {
+    padding-bottom: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *::before {
+    animation: none !important;
+  }
+}
