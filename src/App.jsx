@@ -1,3 +1,5 @@
+import { Toolkit, Poster } from "./Showcase";
+import { useRef } from "react";
 import { Badge, Clock, Launch } from "./Studio";
 import { createElement } from "react";
 import { useState } from "react";
@@ -7,13 +9,9 @@ import {
   Download,
   Menu,
   X,
-  Plus,
   MapPin,
   Moon,
   Sun,
-  Cloud,
-  Droplet,
-  Sprout,
   Copy,
   Check,
 } from "lucide-react";
@@ -37,7 +35,6 @@ import {
   education,
   certifications,
   experience,
-  skills,
 } from "./data/resumeData";
 
 const tech = {
@@ -50,7 +47,7 @@ const tech = {
   "GitHub Actions": SiGithubactions,
   "Google Cloud": SiGooglecloud,
 };
-const icons = [Cloud, Droplet, Sprout];
+
 const resume = "/Het_Shah_Resume.pdf";
 
 function Socials() {
@@ -67,48 +64,74 @@ function Socials() {
 }
 
 function Project({ item, i }) {
-  const Icon = icons[i];
+  const dialog = useRef(null);
   return (
-    <details className="project">
-      <summary>
-        <span className="tile">
-          <Icon />
+    <div className="work">
+      <button
+        className="cover"
+        onClick={() => dialog.current.showModal()}
+        aria-haspopup="dialog"
+      >
+        <span className="print">
+          <em>
+            0{i + 1} / {["CLOUD", "HEALTH", "AGRI AI"][i]}
+          </em>
+          <Poster i={i} />
         </span>
-        <span>
-          <strong>{item.title}</strong>
+        <span className="caption">
+          <b>{item.title}</b>
           <small>{item.subtitle}</small>
         </span>
-        <Plus />
-      </summary>
-      <div className="detail">
-        <p>{item.period}</p>
-        <p>
-          {item.description} {item.longDesc}
-        </p>
-        <ul>
-          {item.features.map((f) => (
-            <li key={f}>{f}</li>
-          ))}
-        </ul>
-        <div className="tags">
-          {item.stack.map((t) => (
-            <span key={t}>{t}</span>
-          ))}
+        <span className="openwork">
+          Explore project <ArrowUpRight />
+        </span>
+      </button>
+      <dialog
+        ref={dialog}
+        aria-label={item.title}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) dialog.current.close();
+        }}
+      >
+        <div className="dialogHead">
+          <h3>{item.title}</h3>
+          <button
+            aria-label="Close project"
+            onClick={() => dialog.current.close()}
+          >
+            <X />
+          </button>
         </div>
-        <div className="actions">
-          {item.github !== me.github && (
-            <a className="btn" href={item.github}>
-              View code <ArrowUpRight />
-            </a>
-          )}
-          {item.live && (
-            <a className="btn accent" href={item.live}>
-              Live site <ArrowUpRight />
-            </a>
-          )}
+        <div className="detail">
+          <p>{item.period}</p>
+          <p>
+            {item.description} {item.longDesc}
+          </p>
+          <ul>
+            {item.features.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+          <div className="tags">
+            {item.stack.map((t) => (
+              <span key={t}>{t}</span>
+            ))}
+          </div>
+          <div className="actions">
+            {item.github !== me.github && (
+              <a className="btn" href={item.github}>
+                View code <ArrowUpRight />
+              </a>
+            )}
+            {item.live && (
+              <a className="btn accent" href={item.live}>
+                Live site <ArrowUpRight />
+              </a>
+            )}
+          </div>
         </div>
-      </div>
-    </details>
+      </dialog>
+    </div>
   );
 }
 
@@ -228,26 +251,17 @@ function App() {
           <h2>
             Selected projects<span>.</span>
           </h2>
-          {projects.map((p, i) => (
-            <Project key={p.id} item={p} i={i} />
-          ))}
+          <div className="works">
+            {projects.map((p, i) => (
+              <Project key={p.id} item={p} i={i} />
+            ))}
+          </div>
         </section>
         <section className="wrap block" id="skills">
           <h2>
             My toolkit<span>.</span>
           </h2>
-          <div className="grid">
-            {Object.entries(skills).map(([name, list]) => (
-              <article key={name}>
-                <h3>{name}</h3>
-                <div className="tags">
-                  {list.map((s) => (
-                    <span key={s}>{s}</span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
+          <Toolkit />
         </section>
         <section className="wrap block" id="about">
           <h2>
