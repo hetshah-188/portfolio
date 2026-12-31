@@ -66,7 +66,7 @@ function Socials() {
 function Project({ item, i }) {
   const dialog = useRef(null);
   return (
-    <div className="work">
+    <div className="work" data-project={item.id}>
       <button
         className="cover"
         onClick={() => dialog.current.showModal()}

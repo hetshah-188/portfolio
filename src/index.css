@@ -856,10 +856,10 @@ figcaption span,
 .work {
   --paint: #ffa9bc;
 }
-.work:nth-child(2) {
+.work[data-project="4"] {
   --paint: #bca8fc;
 }
-.work:nth-child(3) {
+.work[data-project="3"] {
   --paint: #ffc64f;
 }
 @media (min-width: 761px) and (max-width: 1170px) {
@@ -867,7 +867,7 @@ figcaption span,
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-.work:nth-child(4) {
+.work[data-project="2"] {
   --paint: #b8e897;
 }
 .cover,

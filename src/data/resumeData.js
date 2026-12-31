@@ -54,30 +54,6 @@ export const experience = [
 
 export const projects = [
   {
-    id: 1,
-    title: "Life4U",
-    subtitle: "Blood Bank Management System",
-    description:
-      "Architected a scalable Blood Bank Management System supporting 4 user roles (donor, patient, hospital staff, admin) with role-based access control and real-time inventory tracking across 5 blood banks/hospitals.",
-    longDesc:
-      "Designed 5 RESTful API endpoints for real-time booking and cross-platform data sync, handling 25 concurrent users / requests.",
-    stack: ["Node.js", "JavaScript", "MongoDB", "React.js", "REST API"],
-    features: [
-      "Role-based access control (4 roles)",
-      "Real-time inventory tracking across 5 blood banks/hospitals",
-      "5 RESTful API endpoints for real-time booking",
-      "Handles 25 concurrent users / requests",
-      "Cross-platform data sync",
-    ],
-    period: "March 2026 – June 2026",
-    color: "#FF3B30",
-    gradient: "from-red-500/20 to-rose-600/10",
-    icon: "🩸",
-    github: "https://github.com/hetshah-188/Life4U",
-    live: "https://life4u.me",
-    status: "Completed",
-  },
-  {
     id: 4,
     title: "Help Centre Answer Bot",
     subtitle: "Offline question answering for Hearth Fibre",
@@ -113,6 +89,30 @@ export const projects = [
     gradient: "from-amber-500/20 to-orange-600/10",
     icon: "☁️",
     github: "https://github.com/hetshah-188/aws-terraform-devops-assessment",
+    status: "Completed",
+  },
+  {
+    id: 1,
+    title: "Life4U",
+    subtitle: "Blood Bank Management System",
+    description:
+      "Architected a scalable Blood Bank Management System supporting 4 user roles (donor, patient, hospital staff, admin) with role-based access control and real-time inventory tracking across 5 blood banks/hospitals.",
+    longDesc:
+      "Designed 5 RESTful API endpoints for real-time booking and cross-platform data sync, handling 25 concurrent users / requests.",
+    stack: ["Node.js", "JavaScript", "MongoDB", "React.js", "REST API"],
+    features: [
+      "Role-based access control (4 roles)",
+      "Real-time inventory tracking across 5 blood banks/hospitals",
+      "5 RESTful API endpoints for real-time booking",
+      "Handles 25 concurrent users / requests",
+      "Cross-platform data sync",
+    ],
+    period: "March 2026 – June 2026",
+    color: "#FF3B30",
+    gradient: "from-red-500/20 to-rose-600/10",
+    icon: "🩸",
+    github: "https://github.com/hetshah-188/Life4U",
+    live: "https://life4u.me",
     status: "Completed",
   },
   {
